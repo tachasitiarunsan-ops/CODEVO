@@ -1,0 +1,917 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CODEVO - Game Result</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Kanit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --cyan: #00f5ff;
+    --purple: #a855f7;
+    --pink: #ff3cac;
+    --green: #00ff9d;
+    --red: #ff526b;
+    --bg: #080b18;
+    --panel: rgba(18, 24, 48, 0.88);
+    --text: #edf3ff;
+    --muted: #9aa8c7;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 35px 18px 60px;
+    color: var(--text);
+    font-family: 'Kanit', sans-serif;
+    background:
+        radial-gradient(circle at 15% 10%, rgba(0,245,255,.12), transparent 30%),
+        radial-gradient(circle at 85% 25%, rgba(168,85,247,.15), transparent 32%),
+        var(--bg);
+}
+
+.container {
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: var(--cyan);
+    text-shadow: 0 0 18px rgba(0,245,255,.7);
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-top: 7px;
+    letter-spacing: 2px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid rgba(0,245,255,.2);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 0 25px rgba(0,245,255,.06);
+    backdrop-filter: blur(12px);
+}
+
+.result-top {
+    text-align: center;
+}
+
+.status {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.status.pass {
+    color: var(--green);
+    text-shadow: 0 0 15px rgba(0,255,157,.4);
+}
+
+.status.fail {
+    color: var(--red);
+}
+
+.player-name {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.score-circle {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background:
+        radial-gradient(circle, #11182c 58%, transparent 60%),
+        conic-gradient(var(--cyan) 0deg, var(--purple) 180deg, #26304a 180deg);
+    box-shadow: 0 0 30px rgba(0,245,255,.18);
+}
+
+.score-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 43px;
+    font-weight: 800;
+}
+
+.score-label {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.score-detail {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.level-up {
+    color: #ffe66d;
+    font-weight: 600;
+    margin: 12px 0;
+}
+
+.reward-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.reward-card {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 15px;
+    padding: 18px 10px;
+    text-align: center;
+}
+
+.reward-icon {
+    font-size: 27px;
+    margin-bottom: 6px;
+}
+
+.reward-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--cyan);
+}
+
+.reward-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.section-title {
+    font-size: 20px;
+    margin-bottom: 18px;
+    color: var(--cyan);
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 420px;
+}
+
+th, td {
+    padding: 13px 10px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+th {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+td {
+    font-size: 14px;
+}
+
+.current-player {
+    background: rgba(0,245,255,.09);
+    color: var(--cyan);
+}
+
+.rank-number {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+}
+
+.empty {
+    color: var(--muted);
+    text-align: center;
+    padding: 25px;
+}
+
+.history-info {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ===== ACHIEVEMENT UNLOCK POPUP ===== */
+
+.achievement-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(3, 6, 18, .85);
+    backdrop-filter: blur(8px);
+}
+
+.achievement-overlay.show {
+    display: flex;
+    animation: overlayFade .35s ease;
+}
+
+.achievement-popup {
+    width: 100%;
+    max-width: 430px;
+    padding: 30px 22px;
+    text-align: center;
+    border: 1px solid var(--cyan);
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at top, rgba(0,245,255,.15), transparent 55%),
+        #11182c;
+    box-shadow:
+        0 0 25px rgba(0,245,255,.25),
+        0 0 60px rgba(168,85,247,.15);
+    animation: popupEnter .45s ease;
+}
+
+.achievement-popup-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--cyan);
+    text-shadow: 0 0 15px rgba(0,245,255,.7);
+    margin-bottom: 20px;
+}
+
+.achievement-unlock-item {
+    padding: 15px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255,230,109,.35);
+    border-radius: 14px;
+    background: rgba(255,230,109,.06);
+}
+
+.achievement-unlock-icon {
+    font-size: 42px;
+    margin-bottom: 7px;
+}
+
+.achievement-unlock-name {
+    color: var(--gold);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.achievement-unlock-desc {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.achievement-popup-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: var(--cyan);
+    color: #07101d;
+    font-family: 'Kanit', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.achievement-popup-btn:hover {
+    box-shadow: 0 0 20px rgba(0,245,255,.5);
+    transform: translateY(-2px);
+}
+
+@keyframes overlayFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popupEnter {
+    from {
+        opacity: 0;
+        transform: scale(.8) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.btn {
+    border: 1px solid var(--cyan);
+    border-radius: 12px;
+    padding: 13px 28px;
+    color: var(--cyan);
+    background: rgba(0,245,255,.08);
+    font-family: 'Kanit', sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.btn.primary {
+    color: #07101d;
+    background: var(--cyan);
+    font-weight: 600;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(0,245,255,.35);
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 22px 12px 32px;
+    }
+
+    .logo {
+        font-size: 27px;
+        letter-spacing: 3px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .header {
+        margin-bottom: 22px;
+    }
+
+    .panel {
+        padding: 18px 14px;
+        border-radius: 16px;
+    }
+
+    .status {
+        font-size: 23px;
+    }
+
+    .player-name {
+        margin-bottom: 20px;
+    }
+
+    .score-circle {
+        width: 165px;
+        height: 165px;
+    }
+
+    .score-number {
+        font-size: 36px;
+    }
+
+    .reward-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 20px;
+    }
+
+    .reward-card {
+        min-width: 0;
+        padding: 13px 4px;
+        overflow-wrap: anywhere;
+    }
+
+    .reward-icon {
+        font-size: 23px;
+    }
+
+    .reward-value {
+        font-size: 17px;
+    }
+
+    .reward-label {
+        font-size: 11px;
+    }
+
+    .section-title {
+        font-size: 18px;
+        margin-bottom: 13px;
+    }
+
+    th, td {
+        padding: 10px 8px;
+        white-space: nowrap;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .btn {
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 18px;
+    }
+
+    .achievement-popup {
+        padding: 24px 16px;
+    }
+}
+
+@media (max-width: 360px) {
+    .reward-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reward-card {
+        padding: 12px;
+    }
+
+    .reward-icon {
+        margin-bottom: 2px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <div class="logo">CODEVO</div>
+        <div class="subtitle">PROGRAMMING VOCABULARY GAME</div>
+    </header>
+
+    <!-- ผลคะแนน -->
+    <section class="panel result-top">
+
+        <div id="resultStatus" class="status">GAME RESULT</div>
+
+        <div class="player-name">
+            ผู้เล่น: <strong id="playerName">Player</strong>
+        </div>
+
+        <div class="score-circle">
+            <div class="score-number" id="percentage">0%</div>
+            <div class="score-label">YOUR SCORE</div>
+        </div>
+
+        <div class="score-detail" id="scoreDetail">0 / 0 คะแนน</div>
+
+        <div id="resultMessage"></div>
+        <div id="levelUpMessage" class="level-up"></div>
+
+        <div class="reward-grid">
+
+            <div class="reward-card">
+                <div class="reward-icon">⚡</div>
+                <div class="reward-value" id="expEarned">+0</div>
+                <div class="reward-label">EXP ที่ได้รับ</div>
+            </div>
+
+            <div class="reward-card">
+                <div class="reward-icon">🪙</div>
+                <div class="reward-value" id="coinsEarned">+0</div>
+                <div class="reward-label">Coins ที่ได้รับ</div>
+            </div>
+
+            <div class="reward-card">
+                <div class="reward-icon">🏆</div>
+                <div class="reward-value" id="currentLevel">1</div>
+                <div class="reward-label">ระดับปัจจุบัน</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Ranking -->
+    <section class="panel">
+        <h2 class="section-title">🏆 PLAYER RANKING</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>อันดับ</th>
+                        <th>ชื่อผู้เล่น</th>
+                        <th>Level</th>
+                        <th>EXP</th>
+                    </tr>
+                </thead>
+                <tbody id="rankingBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ประวัติการเล่น -->
+    <section class="panel">
+        <h2 class="section-title">📜 PLAY HISTORY</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ภาษา</th>
+                        <th>ระดับ</th>
+                        <th>คะแนน</th>
+                        <th>ผลลัพธ์</th>
+                        <th>วันที่</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody"></tbody>
+            </table>
+        </div>
+
+        <div class="history-info">
+            แสดงประวัติการเล่น 10 รอบล่าสุด
+        </div>
+    </section>
+
+<!-- ACHIEVEMENT NOTIFICATION -->
+<div class="achievement-overlay" id="achievementOverlay">
+    <div class="achievement-popup">
+
+        <div class="achievement-popup-title">
+            🏆 ACHIEVEMENT UNLOCKED!
+        </div>
+
+        <div id="achievementUnlockList"></div>
+
+        <button
+            class="achievement-popup-btn"
+            id="closeAchievementBtn"
+            type="button">
+            ยอดเยี่ยม!
+        </button>
+
+    </div>
+</div>
+
+    <div class="action-buttons">
+        <button class="btn primary" id="retryBtn">เล่นอีกครั้ง</button>
+        <button class="btn" id="homeBtn">กลับหน้าหลัก</button>
+    </div>
+
+</div>
+
+<script>
+/* ======================================
+   1. ตรวจสอบข้อมูลผู้เล่น
+====================================== */
+
+const username = sessionStorage.getItem("codevo_username");
+
+let resultData = null;
+
+try {
+    resultData = JSON.parse(
+        sessionStorage.getItem("codevo_last_result")
+    );
+} catch {
+    resultData = null;
+}
+
+if (!username) {
+    location.replace("login.html");
+} else if (!resultData) {
+    location.replace("main-menu.html");
+} else {
+
+    /* ======================================
+       2. โหลดข้อมูลบัญชี
+    ====================================== */
+
+    let users = {};
+
+    try {
+        users = JSON.parse(
+            localStorage.getItem("codevo_demo_users")
+        ) || {};
+    } catch {
+        users = {};
+    }
+
+    const accountKey = username.toLowerCase();
+    const account = users[accountKey] || {};
+
+    /* ======================================
+       3. แสดงผลคะแนน
+    ====================================== */
+
+    document.getElementById("playerName").textContent =
+        resultData.username || username;
+
+    document.getElementById("percentage").textContent =
+        `${resultData.percentage || 0}%`;
+
+    document.getElementById("scoreDetail").textContent =
+        `${resultData.score || 0} / ${resultData.total || 0} คะแนน`;
+
+    document.getElementById("expEarned").textContent =
+        `+${resultData.expEarned || 0}`;
+
+    document.getElementById("coinsEarned").textContent =
+        `+${resultData.coinsEarned || 0}`;
+
+    document.getElementById("currentLevel").textContent =
+        account.level || resultData.newLevel || 1;
+
+    const status = document.getElementById("resultStatus");
+    const message = document.getElementById("resultMessage");
+
+    if (resultData.passed) {
+        status.textContent = "MISSION COMPLETE!";
+        status.classList.add("pass");
+        message.textContent = "ยอดเยี่ยม! คุณผ่านการทดสอบแล้ว 🎉";
+    } else {
+        status.textContent = "MISSION FAILED";
+        status.classList.add("fail");
+        message.textContent = "ยังไม่ผ่านการทดสอบ ลองฝึกฝนแล้วกลับมาใหม่นะ";
+    }
+
+    if (
+        resultData.newLevel &&
+        resultData.oldLevel &&
+        resultData.newLevel > resultData.oldLevel
+    ) {
+        document.getElementById("levelUpMessage").textContent =
+            `🎊 LEVEL UP! ${resultData.oldLevel} → ${resultData.newLevel}`;
+    }
+
+    /* ======================================
+       4. แสดงอันดับผู้เล่น
+    ====================================== */
+
+    const rankingBody = document.getElementById("rankingBody");
+
+    const ranking = Object.entries(users)
+        .map(([key, user]) => ({
+            username: user.username || key,
+            exp: Number(user.exp) || 0,
+            level: Number(user.level) || 1,
+            key: key
+        }))
+        .sort((a, b) => b.exp - a.exp || b.level - a.level);
+
+    if (ranking.length === 0) {
+        rankingBody.innerHTML =
+            `<tr><td colspan="4" class="empty">ยังไม่มีข้อมูลอันดับ</td></tr>`;
+    } else {
+        ranking.slice(0, 10).forEach((player, index) => {
+            const row = document.createElement("tr");
+
+            if (player.key === accountKey) {
+                row.classList.add("current-player");
+            }
+
+            const values = [
+                index + 1,
+                player.username,
+                player.level,
+                player.exp
+            ];
+
+            values.forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            rankingBody.appendChild(row);
+        });
+    }
+
+    /* ======================================
+       5. แสดงประวัติการเล่น
+    ====================================== */
+
+    let histories = {};
+
+    try {
+        histories = JSON.parse(
+            localStorage.getItem("codevo_demo_history")
+        ) || {};
+    } catch {
+        histories = {};
+    }
+
+    const historyBody = document.getElementById("historyBody");
+    const playerHistory = histories[accountKey] || [];
+
+    if (playerHistory.length === 0) {
+        historyBody.innerHTML =
+            `<tr><td colspan="5" class="empty">ยังไม่มีประวัติการเล่น</td></tr>`;
+    } else {
+        playerHistory.slice(0, 10).forEach(record => {
+            const row = document.createElement("tr");
+
+            const date = record.playedAt
+                ? new Date(record.playedAt).toLocaleDateString("th-TH")
+                : "-";
+
+            const values = [
+                record.language || "-",
+                record.difficulty || "-",
+                `${record.score || 0}/${record.total || 0}`,
+                record.passed ? "ผ่าน" : "ไม่ผ่าน",
+                date
+            ];
+
+            values.forEach((value, index) => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+
+                if (index === 3) {
+                    cell.style.color =
+                        record.passed ? "var(--green)" : "var(--red)";
+                }
+
+                row.appendChild(cell);
+            });
+
+            historyBody.appendChild(row);
+        });
+    }
+
+/* ======================================
+   6. ACHIEVEMENT UNLOCK SYSTEM
+====================================== */
+
+const achievementDefinitions = [
+    {
+        id: "firstMission",
+        name: "First Mission",
+        icon: "🎯",
+        description: "เล่นเกมครั้งแรก",
+        unlocked: playerHistory.length >= 1,
+        previouslyUnlocked: playerHistory.slice(1).length >= 1
+    },
+    {
+        id: "quickLearner",
+        name: "Quick Learner",
+        icon: "⚡",
+        description: "เล่นเกมครบ 5 รอบ",
+        unlocked: playerHistory.length >= 5,
+        previouslyUnlocked: playerHistory.slice(1).length >= 5
+    },
+    {
+        id: "vocabularyMaster",
+        name: "Vocabulary Master",
+        icon: "🏆",
+        description: "ผ่านระดับ Hard",
+        unlocked: playerHistory.some(record =>
+            String(record.difficulty).toLowerCase() === "hard" &&
+            record.passed === true
+        ),
+        previouslyUnlocked: playerHistory.slice(1).some(record =>
+            String(record.difficulty).toLowerCase() === "hard" &&
+            record.passed === true
+        )
+    },
+    {
+        id: "coinCollector",
+        name: "Coin Collector",
+        icon: "💎",
+        description: "สะสม 500 Coins",
+        unlocked: (Number(account.coins) || 0) >= 500,
+        previouslyUnlocked:
+            Math.max(
+                0,
+                (Number(account.coins) || 0) -
+                (Number(resultData.coinsEarned) || 0)
+            ) >= 500
+    }
+];
+
+// อ่านข้อมูล Achievement ที่เคยปลดล็อกแล้ว
+const achievementStorageKey = "codevo_achievements";
+
+let savedAchievements = {};
+
+try {
+    savedAchievements = JSON.parse(
+        localStorage.getItem(achievementStorageKey)
+    ) || {};
+} catch {
+    savedAchievements = {};
+}
+
+if (!Array.isArray(savedAchievements[accountKey])) {
+    savedAchievements[accountKey] = [];
+}
+
+const previouslySaved = savedAchievements[accountKey];
+
+// ค้นหา Achievement ที่เพิ่งปลดล็อก
+const newlyUnlocked = achievementDefinitions.filter(item =>
+    item.unlocked &&
+    !item.previouslyUnlocked &&
+    !previouslySaved.includes(item.id)
+);
+
+// บันทึก Achievement ที่ปลดล็อกแล้วทั้งหมด
+achievementDefinitions.forEach(item => {
+    if (
+        item.unlocked &&
+        !previouslySaved.includes(item.id)
+    ) {
+        previouslySaved.push(item.id);
+    }
+});
+
+savedAchievements[accountKey] = previouslySaved;
+
+localStorage.setItem(
+    achievementStorageKey,
+    JSON.stringify(savedAchievements)
+);
+
+// แสดงหน้าต่างแจ้งเตือน
+if (newlyUnlocked.length > 0) {
+
+    const overlay = document.getElementById("achievementOverlay");
+    const unlockList = document.getElementById("achievementUnlockList");
+
+    newlyUnlocked.forEach(item => {
+
+        const card = document.createElement("div");
+        card.className = "achievement-unlock-item";
+
+        const icon = document.createElement("div");
+        icon.className = "achievement-unlock-icon";
+        icon.textContent = item.icon;
+
+        const name = document.createElement("div");
+        name.className = "achievement-unlock-name";
+        name.textContent = item.name;
+
+        const description = document.createElement("div");
+        description.className = "achievement-unlock-desc";
+        description.textContent = item.description;
+
+        card.appendChild(icon);
+        card.appendChild(name);
+        card.appendChild(description);
+
+        unlockList.appendChild(card);
+    });
+
+    overlay.classList.add("show");
+}
+
+// ปิดหน้าต่างแจ้งเตือน
+document.getElementById("closeAchievementBtn")
+    .addEventListener("click", () => {
+        document.getElementById("achievementOverlay")
+            .classList.remove("show");
+    });
+
+
+    /* ======================================
+       6. ปุ่มควบคุม
+    ====================================== */
+
+    document.getElementById("retryBtn").addEventListener("click", () => {
+        location.href = "game.html";
+    });
+
+    document.getElementById("homeBtn").addEventListener("click", () => {
+        location.href = "main-menu.html";
+    });
+
+}
+</script>
+
+</body>
+</html>

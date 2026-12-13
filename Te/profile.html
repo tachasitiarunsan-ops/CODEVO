@@ -1,0 +1,1019 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CODEVO - Player Profile</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Kanit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --cyan: #00f5ff;
+    --purple: #a855f7;
+    --pink: #ff3cac;
+    --green: #00ff9d;
+    --gold: #ffe66d;
+    --bg: #080b18;
+    --panel: rgba(18,24,48,.9);
+    --text: #edf3ff;
+    --muted: #9aa8c7;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 30px 18px 55px;
+    color: var(--text);
+    font-family: 'Kanit', sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(0,245,255,.13), transparent 30%),
+        radial-gradient(circle at 90% 30%, rgba(168,85,247,.15), transparent 32%),
+        var(--bg);
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: var(--cyan);
+    text-shadow: 0 0 18px rgba(0,245,255,.65);
+}
+
+.page-name {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid rgba(0,245,255,.18);
+    border-radius: 19px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 25px rgba(0,245,255,.05);
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.avatar {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 48px;
+    background: linear-gradient(135deg, #102f4a, #45206b);
+    border: 2px solid var(--cyan);
+    box-shadow: 0 0 22px rgba(0,245,255,.3);
+}
+
+.profile-info {
+    flex: 1;
+    min-width: 180px;
+}
+
+.profile-label {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+.username {
+    font-size: 27px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.level-tag {
+    display: inline-block;
+    margin-top: 7px;
+    padding: 5px 13px;
+    border: 1px solid var(--purple);
+    border-radius: 20px;
+    color: #d8a9ff;
+    background: rgba(168,85,247,.12);
+}
+
+.section-title {
+    font-size: 20px;
+    color: var(--cyan);
+    margin-bottom: 18px;
+}
+
+.exp-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.exp-value {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.progress-track {
+    height: 13px;
+    background: #252d45;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    box-shadow: 0 0 12px rgba(0,245,255,.5);
+    transition: width .8s ease;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+}
+
+.stat-card {
+    padding: 19px 12px;
+    border-radius: 15px;
+    text-align: center;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.09);
+}
+
+.stat-icon {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.stat-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--cyan);
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.language-list {
+    display: grid;
+    gap: 16px;
+}
+
+.language-item {
+    display: grid;
+    grid-template-columns: 85px 1fr 45px;
+    align-items: center;
+    gap: 12px;
+}
+
+.language-name {
+    font-weight: 500;
+}
+
+.language-track {
+    height: 10px;
+    background: #252d45;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.language-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, var(--purple), var(--cyan));
+}
+
+.language-count {
+    text-align: right;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.achievement {
+    min-height: 145px;
+    padding: 17px 10px;
+    text-align: center;
+    border-radius: 15px;
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(255,255,255,.1);
+    opacity: .45;
+    filter: grayscale(1);
+}
+
+.achievement.unlocked {
+    opacity: 1;
+    filter: none;
+    border-color: rgba(255,230,109,.5);
+    background: rgba(255,230,109,.07);
+    box-shadow: 0 0 15px rgba(255,230,109,.08);
+}
+
+.achievement-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.achievement-name {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.achievement-desc {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* ACHIEVEMENT PROGRESS */
+
+.achievement-progress-text {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+.achievement-progress-track {
+    width: 100%;
+    height: 7px;
+    margin-top: 6px;
+    background: #252d45;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.achievement-progress-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    box-shadow: 0 0 10px rgba(0,245,255,.6);
+    transition: width .7s ease;
+}
+
+.achievement.unlocked .achievement-progress-fill {
+    background: linear-gradient(90deg, var(--gold), var(--green));
+    box-shadow: 0 0 12px rgba(255,230,109,.6);
+}
+
+.achievement-status {
+    margin-top: 9px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ff647c;
+}
+
+.achievement.unlocked .achievement-status {
+    color: var(--green);
+    text-shadow: 0 0 8px rgba(0,255,157,.5);
+}
+
+.achievement {
+    transition: .3s ease;
+}
+
+.achievement.unlocked {
+    transform: translateY(-3px);
+}
+
+.activity {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 13px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.btn {
+    padding: 12px 27px;
+    border: 1px solid var(--cyan);
+    border-radius: 12px;
+    background: rgba(0,245,255,.08);
+    color: var(--cyan);
+    font-family: 'Kanit', sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.btn.primary {
+    background: var(--cyan);
+    color: #07101d;
+    font-weight: 600;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 18px rgba(0,245,255,.3);
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 22px 12px 38px;
+    }
+
+    .container {
+        width: 100%;
+    }
+
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .logo {
+        font-size: 27px;
+        letter-spacing: 3px;
+    }
+
+    .page-name {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    .panel {
+        padding: 17px 14px;
+        margin-bottom: 15px;
+        border-radius: 16px;
+    }
+
+    .profile-card {
+        align-items: center;
+        gap: 15px;
+        flex-wrap: nowrap;
+    }
+
+    .avatar {
+        width: 76px;
+        height: 76px;
+        flex: 0 0 76px;
+        font-size: 36px;
+    }
+
+    .profile-info {
+        min-width: 0;
+    }
+
+    .username {
+        font-size: 22px;
+    }
+
+    .level-tag {
+        font-size: 13px;
+        padding: 4px 10px;
+    }
+
+    .section-title {
+        font-size: 18px;
+        margin-bottom: 14px;
+    }
+
+    .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .stat-card {
+        min-width: 0;
+        padding: 15px 8px;
+    }
+
+    .stat-icon {
+        font-size: 23px;
+    }
+
+    .stat-number {
+        font-size: clamp(18px, 5vw, 23px);
+        overflow-wrap: anywhere;
+    }
+
+    .stat-label {
+        font-size: 12px;
+    }
+
+    .language-item {
+        grid-template-columns: 62px minmax(0, 1fr) 30px;
+        gap: 8px;
+    }
+
+    .language-name {
+        font-size: 13px;
+    }
+
+    .language-count {
+        font-size: 12px;
+    }
+
+    .achievement-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .achievement {
+        min-width: 0;
+        min-height: 140px;
+        padding: 14px 7px;
+        overflow-wrap: anywhere;
+    }
+
+    .achievement-name {
+        font-size: 13px;
+    }
+
+    .achievement-desc,
+    .achievement-progress-text {
+        font-size: 11px;
+    }
+
+    .achievement-status {
+        font-size: 9px;
+    }
+
+    .activity {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .activity > div {
+        padding: 7px 0;
+        border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+
+    .buttons {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 18px;
+    }
+
+    .btn {
+        width: 100%;
+        min-height: 46px;
+        padding: 11px 16px;
+    }
+}
+
+@media (max-width: 360px) {
+    .panel {
+        padding: 15px 11px;
+    }
+
+    .avatar {
+        width: 66px;
+        height: 66px;
+        flex-basis: 66px;
+        font-size: 31px;
+    }
+
+    .username {
+        font-size: 19px;
+    }
+
+    .language-item {
+        grid-template-columns: 55px minmax(0, 1fr) 25px;
+        gap: 6px;
+    }
+
+    .achievement-grid {
+        gap: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <div>
+            <div class="logo">CODEVO</div>
+            <div class="page-name">PLAYER PROFILE</div>
+        </div>
+        <div class="page-name">PLAYER DATABASE</div>
+    </header>
+
+    <!-- PLAYER PROFILE -->
+    <section class="panel">
+        <div class="profile-card">
+            <div class="avatar">👤</div>
+
+            <div class="profile-info">
+                <div class="profile-label">PLAYER NAME</div>
+                <div class="username" id="username">Player</div>
+                <div class="level-tag" id="levelTag">LEVEL 1</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXP -->
+    <section class="panel">
+        <h2 class="section-title">⚡ EXPERIENCE</h2>
+
+        <div class="exp-top">
+            <strong>Level Progress</strong>
+            <span class="exp-value" id="expText">0 / 100 EXP</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="expBar"></div>
+        </div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="panel">
+        <h2 class="section-title">📊 GAME STATISTICS</h2>
+
+        <div class="stat-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">🎮</div>
+                <div class="stat-number" id="totalGames">0</div>
+                <div class="stat-label">เกมที่เล่น</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-number" id="passedGames">0</div>
+                <div class="stat-label">เกมที่ผ่าน</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📈</div>
+                <div class="stat-number" id="passRate">0%</div>
+                <div class="stat-label">อัตราการผ่าน</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🪙</div>
+                <div class="stat-number" id="totalCoins">0</div>
+                <div class="stat-label">Coins สะสม</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LANGUAGE STATISTICS -->
+    <section class="panel">
+        <h2 class="section-title">💻 LANGUAGE STATISTICS</h2>
+
+        <div class="language-list">
+
+            <div class="language-item">
+                <span class="language-name">Python</span>
+                <div class="language-track">
+                    <div class="language-fill" id="pythonBar"></div>
+                </div>
+                <span class="language-count" id="pythonCount">0</span>
+            </div>
+
+            <div class="language-item">
+                <span class="language-name">HTML</span>
+                <div class="language-track">
+                    <div class="language-fill" id="htmlBar"></div>
+                </div>
+                <span class="language-count" id="htmlCount">0</span>
+            </div>
+
+            <div class="language-item">
+                <span class="language-name">Java</span>
+                <div class="language-track">
+                    <div class="language-fill" id="javaBar"></div>
+                </div>
+                <span class="language-count" id="javaCount">0</span>
+            </div>
+
+            <div class="language-item">
+                <span class="language-name">C++</span>
+                <div class="language-track">
+                    <div class="language-fill" id="cppBar"></div>
+                </div>
+                <span class="language-count" id="cppCount">0</span>
+            </div>
+
+        </div>
+    </section>
+
+
+<!-- ACHIEVEMENTS -->
+<section class="panel">
+    <h2 class="section-title">🏅 ACHIEVEMENTS</h2>
+
+    <div class="achievement-grid">
+
+        <!-- FIRST MISSION -->
+        <div class="achievement" id="firstMission">
+            <div class="achievement-icon">🎯</div>
+            <div class="achievement-name">First Mission</div>
+            <div class="achievement-desc">เล่นเกมครั้งแรก</div>
+            <div class="achievement-progress-text" id="firstMissionProgress">0 / 1 เกม</div>
+            <div class="achievement-progress-track">
+                <div class="achievement-progress-fill" id="firstMissionBar"></div>
+            </div>
+            <div class="achievement-status" id="firstMissionStatus">LOCKED</div>
+        </div>
+
+        <!-- QUICK LEARNER -->
+        <div class="achievement" id="quickLearner">
+            <div class="achievement-icon">⚡</div>
+            <div class="achievement-name">Quick Learner</div>
+            <div class="achievement-desc">เล่นเกมครบ 5 รอบ</div>
+            <div class="achievement-progress-text" id="quickLearnerProgress">0 / 5 เกม</div>
+            <div class="achievement-progress-track">
+                <div class="achievement-progress-fill" id="quickLearnerBar"></div>
+            </div>
+            <div class="achievement-status" id="quickLearnerStatus">LOCKED</div>
+        </div>
+
+        <!-- VOCABULARY MASTER -->
+        <div class="achievement" id="vocabularyMaster">
+            <div class="achievement-icon">🏆</div>
+            <div class="achievement-name">Vocabulary Master</div>
+            <div class="achievement-desc">ผ่านระดับ Hard</div>
+            <div class="achievement-progress-text" id="vocabularyMasterProgress">0 / 1 ครั้ง</div>
+            <div class="achievement-progress-track">
+                <div class="achievement-progress-fill" id="vocabularyMasterBar"></div>
+            </div>
+            <div class="achievement-status" id="vocabularyMasterStatus">LOCKED</div>
+        </div>
+
+        <!-- COIN COLLECTOR -->
+        <div class="achievement" id="coinCollector">
+            <div class="achievement-icon">💎</div>
+            <div class="achievement-name">Coin Collector</div>
+            <div class="achievement-desc">สะสม 500 Coins</div>
+            <div class="achievement-progress-text" id="coinCollectorProgress">0 / 500 Coins</div>
+            <div class="achievement-progress-track">
+                <div class="achievement-progress-fill" id="coinCollectorBar"></div>
+            </div>
+            <div class="achievement-status" id="coinCollectorStatus">LOCKED</div>
+        </div>
+
+    </div>
+</section>
+
+    <!-- RECENT ACTIVITY -->
+    <section class="panel">
+        <h2 class="section-title">🕒 RECENT ACTIVITY</h2>
+        <div class="activity" id="recentActivity">
+            ยังไม่มีประวัติการเล่น
+        </div>
+    </section>
+
+    <div class="buttons">
+        <button class="btn primary" id="playBtn">PLAY GAME</button>
+        <button class="btn" id="homeBtn">MAIN MENU</button>
+    </div>
+
+</div>
+
+<script>
+
+/* CODEVO V2.5 — shared cosmetic display, read-only. */
+function codevoApplySharedFrame(element, accountKey) {
+    if (!element || !accountKey) return;
+    let progress = {};
+    try {
+        const raw = JSON.parse(localStorage.getItem('codevo_breaker_levels_' + accountKey) || '{}');
+        if (raw && typeof raw === 'object' && !Array.isArray(raw)) progress = raw;
+    } catch (_) { return; }
+    const medals = progress.missionMedals && typeof progress.missionMedals === 'object' ? progress.missionMedals : {};
+    const count = Object.values(medals).reduce((total, group) => {
+        if (!group || typeof group !== 'object') return total;
+        return total + Object.values(group).filter(Boolean).length;
+    }, 0);
+    const allowed = {none:0, cyan:3, purple:9, gold:18};
+    let chosen = typeof progress.equippedFrame === 'string' ? progress.equippedFrame : 'auto';
+    if (chosen === 'auto' || !Object.prototype.hasOwnProperty.call(allowed, chosen) || count < allowed[chosen]) {
+        chosen = count >= 18 ? 'gold' : count >= 9 ? 'purple' : count >= 3 ? 'cyan' : 'none';
+    }
+    const colors = {cyan:'#28e8ff', purple:'#b37cff', gold:'#ffd76c'};
+    const color = colors[chosen];
+    if (!color) return;
+    element.style.display = 'inline-block';
+    element.style.maxWidth = '100%';
+    element.style.overflowWrap = 'anywhere';
+    element.style.border = '2px solid ' + color;
+    element.style.borderRadius = '12px';
+    element.style.padding = '5px 12px';
+    element.style.boxShadow = '0 0 15px ' + color + '55';
+}
+
+/* ======================================
+   1. ตรวจสอบบัญชีผู้เล่น
+====================================== */
+
+const username = sessionStorage.getItem("codevo_username");
+
+if (!username) {
+    location.replace("login.html");
+} else {
+
+    const accountKey = username.toLowerCase();
+
+    /* ======================================
+       2. โหลดข้อมูลบัญชี
+    ====================================== */
+
+    let users = {};
+    let histories = {};
+
+    try {
+        users = JSON.parse(
+            localStorage.getItem("codevo_demo_users")
+        ) || {};
+    } catch {
+        users = {};
+    }
+
+    try {
+        histories = JSON.parse(
+            localStorage.getItem("codevo_demo_history")
+        ) || {};
+    } catch {
+        histories = {};
+    }
+
+    const account = users[accountKey];
+
+    if (!account) {
+        location.replace("login.html");
+    } else {
+
+        // CODEVO V1.8: รวมประวัติ Quiz และ Code Breaker สำหรับสถิติรวม
+        // ไม่แก้ไขข้อมูลเดิมใน localStorage และแยกสถิติภาษาไว้เฉพาะ Quiz
+        const quizHistory = Array.isArray(histories[accountKey])
+            ? histories[accountKey]
+            : [];
+        let breakerHistory = [];
+        try {
+            const records = JSON.parse(localStorage.getItem("codevo_game_history") || "[]");
+            if (Array.isArray(records)) {
+                breakerHistory = records.filter(record =>
+                    record && record.game === "Code Breaker" &&
+                    String(record.username || "").toLowerCase() === accountKey
+                );
+            }
+        } catch (_) {
+            breakerHistory = [];
+        }
+        const history = [...quizHistory, ...breakerHistory]
+            .sort((a, b) => Date.parse(b.playedAt || 0) - Date.parse(a.playedAt || 0));
+
+        const totalExp = Number(account.exp) || 0;
+        const level = Number(account.level) || 1;
+        const coins = Number(account.coins) || 0;
+
+        /* ======================================
+           3. ข้อมูลโปรไฟล์
+        ====================================== */
+
+        document.getElementById("username").textContent =
+            account.username || username;
+        codevoApplySharedFrame(document.getElementById("username"), accountKey);
+
+        document.getElementById("levelTag").textContent =
+            `LEVEL ${level}`;
+
+        const expInLevel = totalExp % 100;
+
+        document.getElementById("expText").textContent =
+            `${expInLevel} / 100 EXP`;
+
+        document.getElementById("expBar").style.width =
+            `${expInLevel}%`;
+
+        /* ======================================
+           4. คำนวณสถิติ
+        ====================================== */
+
+        const totalGames = history.length;
+
+        const passedGames = history.filter(
+            record => record.passed === true
+        ).length;
+
+        const passRate = totalGames > 0
+            ? Math.round((passedGames / totalGames) * 100)
+            : 0;
+
+        document.getElementById("totalGames").textContent =
+            totalGames;
+
+        document.getElementById("passedGames").textContent =
+            passedGames;
+
+        document.getElementById("passRate").textContent =
+            `${passRate}%`;
+
+        document.getElementById("totalCoins").textContent =
+            coins.toLocaleString();
+
+        /* ======================================
+           5. สถิติแยกตามภาษา
+        ====================================== */
+
+        const languageKeys = {
+            Python: "python",
+            HTML: "html",
+            Java: "java",
+            "C++": "cpp"
+        };
+
+        const languageCounts = {};
+
+        Object.entries(languageKeys).forEach(([language, id]) => {
+
+            const count = quizHistory.filter(record =>
+                String(record.language).toLowerCase() ===
+                language.toLowerCase()
+            ).length;
+
+            languageCounts[language] = count;
+
+            document.getElementById(`${id}Count`).textContent =
+                count;
+        });
+
+        const maxLanguageCount = Math.max(
+            1,
+            ...Object.values(languageCounts)
+        );
+
+        Object.entries(languageKeys).forEach(([language, id]) => {
+            const percentage =
+                (languageCounts[language] / maxLanguageCount) * 100;
+
+            document.getElementById(`${id}Bar`).style.width =
+                `${percentage}%`;
+        });
+
+       
+/* ======================================
+   6. ACHIEVEMENTS
+====================================== */
+
+// ฟังก์ชันแสดงความคืบหน้า Achievement
+function updateAchievement(id, current, target, unit) {
+
+    const achievement = document.getElementById(id);
+    const progressText = document.getElementById(id + "Progress");
+    const progressBar = document.getElementById(id + "Bar");
+    const status = document.getElementById(id + "Status");
+
+    const progress = Math.min(current, target);
+    const percentage = Math.min((current / target) * 100, 100);
+    const unlocked = current >= target;
+
+    progressText.textContent =
+        `${progress.toLocaleString()} / ${target.toLocaleString()} ${unit}`;
+
+    progressBar.style.width = `${percentage}%`;
+
+    if (unlocked) {
+        achievement.classList.add("unlocked");
+        status.textContent = "UNLOCKED";
+    } else {
+        achievement.classList.remove("unlocked");
+        status.textContent = "LOCKED";
+    }
+}
+
+// 1. First Mission
+updateAchievement(
+    "firstMission",
+    totalGames,
+    1,
+    "เกม"
+);
+
+// 2. Quick Learner
+updateAchievement(
+    "quickLearner",
+    totalGames,
+    5,
+    "เกม"
+);
+
+// 3. Vocabulary Master
+const hardPassed = history.some(record =>
+    String(record.difficulty).toLowerCase() === "hard" &&
+    record.passed === true
+);
+
+updateAchievement(
+    "vocabularyMaster",
+    hardPassed ? 1 : 0,
+    1,
+    "ครั้ง"
+);
+
+// 4. Coin Collector
+updateAchievement(
+    "coinCollector",
+    coins,
+    500,
+    "Coins"
+);
+
+
+        /* ======================================
+           7. RECENT ACTIVITY
+        ====================================== */
+
+        const recentActivity =
+            document.getElementById("recentActivity");
+
+        if (history.length === 0) {
+            recentActivity.textContent =
+                "ยังไม่มีประวัติการเล่น เริ่มเล่นเกมเพื่อบันทึกสถิติของคุณ!";
+        } else {
+
+            const latest = history.slice(0, 5);
+
+            recentActivity.innerHTML = "";
+
+            latest.forEach(record => {
+
+                const item = document.createElement("div");
+
+                const date = record.playedAt
+                    ? new Date(record.playedAt).toLocaleString("th-TH")
+                    : "-";
+
+                item.textContent =
+                    `${record.passed ? "🏆 ผ่าน" : "❌ ไม่ผ่าน"} | ` +
+                    `${record.language} | ${record.difficulty} | ` +
+                    `${record.score}/${record.total} คะแนน | ${date}`;
+
+                recentActivity.appendChild(item);
+            });
+        }
+
+        /* ======================================
+           8. ปุ่มควบคุม
+        ====================================== */
+
+        document.getElementById("playBtn").addEventListener("click", () => {
+            location.href = "language.html";
+        });
+
+        document.getElementById("homeBtn").addEventListener("click", () => {
+            location.href = "main-menu.html";
+        });
+
+    }
+}
+</script>
+
+</body>
+</html>

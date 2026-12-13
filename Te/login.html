@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070516">
+<meta name="description" content="CODEVO — Programming Vocabulary Game">
+<title>CODEVO | Login</title>
+<style>
+:root{
+  color-scheme:dark;--bg:#070516;--panel:rgba(13,12,39,.88);
+  --cyan:#28e8ff;--pink:#ff36d7;--purple:#9b55ff;--white:#f7f5ff;
+  --muted:#aaa8d0;--line:rgba(116,126,255,.25)
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;min-height:100svh;overflow-x:hidden;
+  display:grid;place-items:center;padding:32px 16px;
+  color:var(--white);font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 35%,rgba(86,35,180,.28),transparent 48%),
+    radial-gradient(ellipse at 12% 85%,rgba(0,190,255,.13),transparent 35%),
+    radial-gradient(ellipse at 90% 15%,rgba(255,30,190,.12),transparent 34%),var(--bg);
+  position:relative;isolation:isolate
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.22;
+  background-image:linear-gradient(rgba(76,111,255,.15) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(76,111,255,.15) 1px,transparent 1px);
+  background-size:46px 46px;
+  mask-image:radial-gradient(ellipse at center,#000 15%,transparent 78%)
+}
+.orbit{
+  position:fixed;width:min(76vw,720px);aspect-ratio:1;border:1px solid rgba(71,203,255,.13);
+  border-radius:50%;z-index:-1;pointer-events:none;
+  box-shadow:0 0 50px rgba(32,133,255,.09),inset 0 0 50px rgba(173,38,255,.08);
+  animation:pulse 5s ease-in-out infinite
+}
+.card{
+  width:min(100%,440px);padding:clamp(24px,5vw,38px);
+  border:1px solid rgba(112,128,255,.32);border-radius:24px;
+  background:linear-gradient(145deg,rgba(19,17,57,.94),rgba(8,9,30,.94));
+  box-shadow:0 0 35px rgba(65,79,255,.16),0 0 70px rgba(255,45,205,.08),inset 0 1px rgba(255,255,255,.06);
+  backdrop-filter:blur(16px);text-align:center;animation:enter .8s cubic-bezier(.2,.8,.2,1) both
+}
+.brand-mark{
+  width:104px;height:104px;margin:0 auto 15px;border-radius:25px;display:grid;place-items:center;
+  background:#05050d;border:2px solid transparent;
+  box-shadow:0 0 14px var(--pink),0 0 32px rgba(255,54,215,.38);
+  position:relative;isolation:isolate
+}
+.brand-mark:before{content:"";position:absolute;inset:-3px;border-radius:27px;z-index:-1;
+  background:linear-gradient(135deg,#ff3ca6,#8b55ff,#28e8ff,#65ff9b,#ffdf4d,#ff3ca6);
+  filter:blur(7px);opacity:.8;animation:hue 4s linear infinite}
+.brand-mark svg{width:76px;height:76px;filter:drop-shadow(0 0 8px #28e8ff);animation:hue 4s linear infinite}
+.brand{font-size:2rem;font-weight:900;letter-spacing:.18em;margin:0;text-shadow:0 0 16px rgba(40,232,255,.48)}
+.subtitle{margin:7px 0 5px;color:#d7d3ff;font-size:.95rem}
+.motto{margin:0 0 25px;color:#9291c7;font-size:.7rem;letter-spacing:.25em}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;border-radius:13px;background:rgba(4,6,25,.75);margin-bottom:23px}
+.tab{border:1px solid transparent;background:transparent;color:#aaa8d0;border-radius:9px;padding:11px 8px;font:inherit;font-weight:700;cursor:pointer;transition:.22s}
+.tab.active{color:white;background:linear-gradient(100deg,rgba(92,69,220,.48),rgba(28,175,220,.2));border-color:rgba(65,221,255,.45);box-shadow:0 0 14px rgba(40,232,255,.12)}
+.tab:focus-visible, .primary:focus-visible, .show-pass:focus-visible, .sound-toggle:focus-visible {
+  outline:2px solid var(--cyan); outline-offset:3px;
+}
+
+.field{text-align:left;margin:0 0 16px}
+label{display:block;margin:0 0 8px;color:#d8d6ff;font-size:.83rem;font-weight:650}
+.input-wrap{position:relative}
+input{
+  width:100%;height:48px;border:1px solid var(--line);border-radius:11px;
+  background:rgba(4,7,27,.82);color:white;padding:0 14px;font:inherit;outline:none;transition:.2s
+}
+input::placeholder{color:#6f709a}
+input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(40,232,255,.1),0 0 17px rgba(40,232,255,.12)}
+.password-input{padding-right:76px}
+.show-pass{position:absolute;right:9px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#8feeff;font-size:.75rem;cursor:pointer;padding:7px}
+.show-pass:hover{color:white;text-shadow:0 0 9px var(--cyan)}
+.options{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 20px;font-size:.78rem;color:var(--muted)}
+.remember{display:flex;align-items:center;gap:7px;cursor:pointer}
+.remember input{width:15px;height:15px;accent-color:#28dff5}
+.primary{
+  width:100%;min-height:49px;border:0;border-radius:12px;color:#08091b;
+  background:linear-gradient(100deg,#53efff,#a7a0ff 52%,#ff79dc);
+  font:inherit;font-weight:850;letter-spacing:.04em;cursor:pointer;
+  box-shadow:0 0 18px rgba(40,232,255,.2);transition:transform .2s,filter .2s,box-shadow .2s
+}
+.primary:hover{transform:translateY(-3px);filter:brightness(1.12);box-shadow:0 7px 25px rgba(40,232,255,.28),0 0 25px rgba(255,54,215,.2)}
+.primary:active{transform:translateY(0) scale(.985)}
+.message{min-height:22px;margin:13px 0 0;font-size:.82rem;color:#ff9cba}
+.message.success{color:#77ffd1}
+.note{margin:17px 0 0;color:#77769f;font-size:.7rem;line-height:1.6}
+.sound-toggle{
+  position:fixed;right:18px;top:18px;border:1px solid var(--line);border-radius:999px;
+  padding:9px 12px;background:rgba(12,12,38,.75);color:#c8c7ee;cursor:pointer;font:inherit;font-size:.76rem
+}
+.sound-toggle:hover{border-color:var(--cyan);color:white;box-shadow:0 0 14px rgba(40,232,255,.18)}
+.hidden{display:none!important}
+@keyframes pulse{0%,100%{transform:scale(.96);opacity:.45}50%{transform:scale(1.04);opacity:.9}}
+@keyframes enter{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+@media(max-width:420px){.card{padding:24px 19px}.sound-toggle{top:10px;right:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Responsive touch + small-screen improvements */
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body { padding: max(24px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)); }
+button, input { touch-action: manipulation; }
+button { -webkit-tap-highlight-color: transparent; }
+input, button { font-size: max(16px, 1rem); }
+@media (max-width: 600px) {
+  body {
+    padding-top:max(64px, calc(env(safe-area-inset-top) + 52px));
+    padding-right:max(12px, env(safe-area-inset-right));
+    padding-bottom:max(24px, env(safe-area-inset-bottom));
+    padding-left:max(12px, env(safe-area-inset-left));
+  }
+  .card { width:100%; max-width:440px; border-radius:20px; }
+  .brand-mark { width:88px; height:88px; }
+  .brand-mark svg { width:66px; height:66px; }
+  .brand { font-size:clamp(1.55rem, 8vw, 2rem); }
+  .options { flex-wrap:wrap; }
+  .tab, .primary, .show-pass, .sound-toggle { min-height:44px; }
+}
+@media (max-height: 620px) and (max-width: 600px) {
+  body { place-items:start center; }
+  .card { margin-top:4px; }
+  .brand-mark { width:72px; height:72px; margin-bottom:10px; }
+  .brand-mark svg { width:56px; height:56px; }
+  .motto { margin-bottom:16px; }
+  .tabs { margin-bottom:17px; }
+  .field { margin-bottom:12px; }
+}
+@media (max-width: 360px) {
+  .card { padding:21px 15px; }
+  .motto { letter-spacing:.14em; font-size:.64rem; }
+  .sound-toggle { font-size:.7rem; padding:8px 10px; }
+}
+@media (min-width: 900px) {
+  body { padding-top:40px; padding-bottom:40px; }
+  .card { max-width:460px; }
+}
+</style>
+</head>
+<body>
+<div class="orbit" aria-hidden="true"></div>
+<button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 เสียง: เปิด</button>
+
+<main class="card">
+  <div class="brand-mark" aria-label="CODEVO logo">
+    <svg viewBox="0 0 100 100" role="img" aria-label="สัญลักษณ์ C และ E">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#48f3ff"/><stop offset=".48" stop-color="#b45cff"/><stop offset="1" stop-color="#ff4acb"/></linearGradient></defs>
+      <path d="M61 17H42C23 17 12 30 12 50s11 33 30 33h19" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round"/>
+      <path d="M88 28H55L43 50h38M43 50l-12 22h57" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <h1 class="brand">CODEVO</h1>
+  <p class="subtitle">Programming Vocabulary Game</p>
+  <p class="motto">LEARN&nbsp; • &nbsp;PLAY&nbsp; • &nbsp;GROW</p>
+
+  <div class="tabs" role="tablist" aria-label="เลือกเข้าสู่ระบบหรือสมัครสมาชิก">
+    <button class="tab active" id="loginTab" type="button" role="tab" aria-selected="true">เข้าสู่ระบบ</button>
+    <button class="tab" id="registerTab" type="button" role="tab" aria-selected="false">สมัครสมาชิก</button>
+  </div>
+
+  <form id="authForm" novalidate>
+    <div class="field">
+      <label for="username">ชื่อผู้ใช้ (Username)</label>
+      <input id="username" name="username" type="text" autocomplete="username" minlength="3" maxlength="20" placeholder="กรอกชื่อผู้ใช้" required>
+    </div>
+    <div class="field">
+      <label for="password">รหัสผ่าน (Password)</label>
+      <div class="input-wrap">
+        <input class="password-input" id="password" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="กรอกรหัสผ่านอย่างน้อย 6 ตัว" required>
+        <button class="show-pass" id="showPass" type="button">แสดง</button>
+      </div>
+    </div>
+    <div class="field hidden" id="confirmField">
+      <label for="confirmPassword">ยืนยันรหัสผ่าน</label>
+      <div class="input-wrap">
+        <input class="password-input" id="confirmPassword" type="password" autocomplete="new-password" minlength="6" placeholder="กรอกรหัสผ่านอีกครั้ง">
+        <button class="show-pass" id="showConfirm" type="button">แสดง</button>
+      </div>
+    </div>
+    <div class="options" id="loginOptions">
+      <label class="remember"><input id="remember" type="checkbox"> จดจำชื่อผู้ใช้</label>
+      <span>CODEVO account</span>
+    </div>
+    <button class="primary" id="submitBtn" type="submit">เข้าสู่ระบบ</button>
+    <p class="message" id="message" role="status" aria-live="polite"></p>
+  </form>
+  <p class="note">ระบบต้นแบบสำหรับทดสอบโปรเจกต์ในเครื่อง<br>บัญชีจะถูกเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น</p>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const form = $("authForm");
+  const username = $("username");
+  const password = $("password");
+  const confirmPassword = $("confirmPassword");
+  const message = $("message");
+  const STORAGE_KEY = "codevo_demo_users";
+  let mode = "login";
+  let soundEnabled = localStorage.getItem("codevo_sound_enabled") !== "false";
+
+  function playClick() {
+    if (!soundEnabled) return;
+    try {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      const ctx = new AudioContext();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(620, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.07);
+      gain.gain.setValueAtTime(0.055, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.11);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.12);
+      osc.onended = () => ctx.close();
+    } catch (_) {}
+  }
+
+  function readUsers() {
+    try {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      return data && typeof data === "object" && !Array.isArray(data) ? data : {};
+    } catch (_) { return {}; }
+  }
+
+  async function hashPassword(value) {
+    if (!window.crypto || !crypto.subtle) {
+      throw new Error("เบราว์เซอร์นี้ไม่รองรับการเข้ารหัส กรุณาเปิดผ่าน localhost หรือ Live Server");
+    }
+    const bytes = new TextEncoder().encode(value);
+    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function setMessage(text, success = false) {
+    message.textContent = text;
+    message.className = success ? "message success" : "message";
+  }
+
+  function setMode(nextMode) {
+    mode = nextMode;
+    const registering = mode === "register";
+    $("loginTab").classList.toggle("active", !registering);
+    $("registerTab").classList.toggle("active", registering);
+    $("loginTab").setAttribute("aria-selected", String(!registering));
+    $("registerTab").setAttribute("aria-selected", String(registering));
+    $("confirmField").classList.toggle("hidden", !registering);
+    $("loginOptions").classList.toggle("hidden", registering);
+    $("submitBtn").textContent = registering ? "สร้างบัญชี CODEVO" : "เข้าสู่ระบบ";
+    password.autocomplete = registering ? "new-password" : "current-password";
+    setMessage("");
+  }
+
+  function toggleVisibility(input, button) {
+    const showing = input.type === "text";
+    input.type = showing ? "password" : "text";
+    button.textContent = showing ? "แสดง" : "ซ่อน";
+  }
+
+  $("loginTab").addEventListener("click", () => { playClick(); setMode("login"); });
+  $("registerTab").addEventListener("click", () => { playClick(); setMode("register"); });
+  $("showPass").addEventListener("click", () => { playClick(); toggleVisibility(password, $("showPass")); });
+  $("showConfirm").addEventListener("click", () => { playClick(); toggleVisibility(confirmPassword, $("showConfirm")); });
+
+  $("soundToggle").addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    localStorage.setItem("codevo_sound_enabled", String(soundEnabled));
+    $("soundToggle").textContent = soundEnabled ? "🔊 เสียง: เปิด" : "🔇 เสียง: ปิด";
+    $("soundToggle").setAttribute("aria-pressed", String(soundEnabled));
+    if (soundEnabled) playClick();
+  });
+
+  $("soundToggle").textContent = soundEnabled ? "🔊 เสียง: เปิด" : "🔇 เสียง: ปิด";
+  $("soundToggle").setAttribute("aria-pressed", String(soundEnabled));
+
+  const remembered = localStorage.getItem("codevo_remembered_username");
+  if (remembered) {
+    username.value = remembered;
+    $("remember").checked = true;
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    playClick();
+
+    const user = username.value.trim();
+    const pass = password.value;
+
+    if (user.length < 3 || user.length > 20) {
+      setMessage("ชื่อผู้ใช้ต้องมีความยาว 3–20 ตัวอักษร");
+      username.focus();
+      return;
+    }
+    if (pass.length < 6) {
+      setMessage("รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร");
+      password.focus();
+      return;
+    }
+
+    const users = readUsers();
+    const key = user.toLowerCase();
+
+    try {
+      const passHash = await hashPassword(pass);
+
+      if (mode === "register") {
+        if (users[key]) {
+          setMessage("ชื่อผู้ใช้นี้ถูกใช้แล้ว กรุณาเลือกชื่อใหม่");
+          return;
+        }
+        if (pass !== confirmPassword.value) {
+          setMessage("รหัสผ่านทั้งสองช่องไม่ตรงกัน");
+          confirmPassword.focus();
+          return;
+        }
+
+        users[key] = {
+          username: user,
+          passwordHash: passHash,
+          exp: 0,
+          level: 1,
+          coins: 0,
+          createdAt: new Date().toISOString()
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
+        setMessage("สมัครสมาชิกสำเร็จ! กำลังเข้าสู่ระบบ...", true);
+      } else {
+        const account = users[key];
+        if (!account || account.passwordHash !== passHash) {
+          setMessage("ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง");
+          return;
+        }
+        setMessage("เข้าสู่ระบบสำเร็จ! กำลังเข้าสู่เกม...", true);
+      }
+
+      const account = users[key];
+      if ($("remember").checked && mode === "login") {
+        localStorage.setItem("codevo_remembered_username", user);
+      } else {
+        localStorage.removeItem("codevo_remembered_username");
+      }
+
+      sessionStorage.setItem("codevo_logged_in", "true");
+      sessionStorage.setItem("codevo_username", account.username);
+      sessionStorage.setItem("codevo_player", JSON.stringify({
+        username: account.username,
+        exp: account.exp || 0,
+        level: account.level || 1,
+        coins: account.coins || 0
+      }));
+
+      setTimeout(() => {
+        window.location.href = "main-menu.html";
+      }, 650);
+
+    } catch (error) {
+      setMessage(error.message || "เกิดข้อผิดพลาด กรุณาลองใหม่");
+    }
+  });
+})();
+</script>
+</body>
+</html>

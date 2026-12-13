@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070516">
+<title>CODEVO | Neon Runner Levels</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Orbitron:wght@500;700;800&display=swap');
+:root{--cyan:#28e8ff;--pink:#ff36d7;--purple:#9b55ff;--bg:#070516;--text:#f5f3ff;--muted:#b7b1d5}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font-family:Kanit,Arial,sans-serif;background:radial-gradient(ellipse at 25% 10%,#3c176a80,transparent 45%),radial-gradient(ellipse at 85% 85%,#003d6280,transparent 40%),var(--bg)}
+main{width:min(1100px,calc(100% - 32px));margin:auto;padding:28px 0 56px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:inherit;text-decoration:none}.back{padding:10px 16px;border:1px solid #7865ae;border-radius:12px;background:#191133}.back:hover,.play:hover{filter:brightness(1.16)}.brand{font-family:Orbitron,sans-serif;color:var(--cyan);letter-spacing:2px;font-weight:800}.account{color:var(--muted);font-size:14px}h1{font-family:Orbitron,sans-serif;margin:32px 0 4px;font-size:clamp(25px,5vw,42px);line-height:1.25}h1 span{color:var(--cyan)}.intro{color:var(--muted);margin:0 0 26px}.notice{border:1px solid #53487a;background:#191332b8;padding:13px 16px;border-radius:14px;color:#d5cafa;margin-bottom:22px}.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}.level{position:relative;overflow:hidden;padding:22px;border:1px solid #55437d;background:linear-gradient(150deg,#1b1438ed,#0c0c22f5);border-radius:20px;min-height:245px;display:flex;flex-direction:column;box-shadow:0 12px 35px #0005}.level.available{border-color:#28e8ff80;box-shadow:0 0 25px #28e8ff12}.level:before{content:'';position:absolute;inset:0 0 auto;height:4px;background:var(--accent)}.level.locked{opacity:.76}.top{display:flex;justify-content:space-between;align-items:center}.number{font:800 30px Orbitron,sans-serif;color:var(--accent)}.status{font-size:12px;border-radius:30px;padding:5px 10px;background:#ffffff14;color:#d9d0f5}.level.available .status{background:#28e8ff22;color:#70f5ff}.level h2{font:700 19px Orbitron,sans-serif;margin:21px 0 7px}.level p{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 20px;flex:1}.play{display:block;text-align:center;background:linear-gradient(100deg,#20c9ec,#9160ff);color:#06091a;font-weight:700;padding:11px 14px;border-radius:11px}.disabled{background:#27213d;color:#8d86a8;cursor:not-allowed;border:1px solid #49405d;width:100%;padding:11px;border-radius:11px;font-family:inherit}.foot{color:#918ba9;text-align:center;font-size:13px;margin-top:30px}
+</style>
+</head>
+<body>
+<main>
+<header><a class="back" href="game-select.html">← กลับไปเลือกเกม</a><div class="brand">CODEVO <span style="color:#ff36d7">/</span> NEON RUNNER</div><div class="account" id="account">กำลังตรวจสอบบัญชี...</div></header>
+<h1>SELECT <span>LEVEL</span></h1>
+<p class="intro">เลือกเส้นทางของคุณ เตรียมหลบสิ่งกีดขวางและฝ่าด่านคำศัพท์โปรแกรมมิ่ง</p>
+<div class="notice" role="status">🏁 <b>STORY MODE:</b> วิ่งให้ถึงเส้นชัยเพื่อรับดาว EXP และ Coins แล้วปลดล็อกด่านต่อไป ความคืบหน้าบันทึกแยกตามบัญชีผู้เล่นในเบราว์เซอร์นี้</div>
+<section class="levels" aria-label="รายการด่าน" id="levels"></section>
+<p class="foot">CODEVO • Programming Vocabulary Game • Level Selection V3.2.3</p>
+</main>
+<script>
+(()=>{'use strict';
+const username=sessionStorage.getItem('codevo_username');
+if(sessionStorage.getItem('codevo_logged_in')!=='true'||!username){location.replace('login.html');return}
+let users={};try{users=JSON.parse(localStorage.getItem('codevo_demo_users')||'{}')||{}}catch(e){console.warn('Cannot read users',e)}
+const player=users[username.toLowerCase()];
+if(!player){location.replace('login.html');return}
+document.getElementById('account').textContent='ผู้เล่น: '+(player.username||username)+' • LV.'+(Number(player.level)||1);
+const levels=[
+ ['Neon Awakening','ฝึกกระโดด หลบสิ่งกีดขวาง และทำความคุ้นเคยกับเกม','#28e8ff'],
+ ['Cyber Rush','เพิ่มความเร็วและฝึกจับจังหวะกระโดด','#9b55ff'],
+ ['Spike Valley','ท้าทายกับเส้นทางหนามและสิ่งกีดขวางต่อเนื่อง','#ff36d7'],
+ ['Matrix Circuit','ผ่านสนามดิจิทัลที่ซับซ้อนขึ้น','#53e6a0'],
+ ['Code Breakpoint','ทดสอบทักษะเกมและความรู้ด้านโปรแกรมมิ่ง','#ffb65e'],
+ ['Neon Overdrive','เส้นทางสุดท้ายสำหรับผู้เล่นที่เชี่ยวชาญ','#ff647f']
+];
+const levelTargets=[1500,2000,2800,3200,3700,4200];
+const levelQuestions=[3,4,5,6,7,8];
+const progressKey='codevo_runner_levels_'+username.toLowerCase();
+let progress={unlocked:1,stars:{}};
+try{const saved=JSON.parse(localStorage.getItem(progressKey)||'{}');progress.unlocked=Math.max(1,Math.min(6,Number(saved.unlocked)||1));progress.stars=saved.stars&&typeof saved.stars==='object'?saved.stars:{}}catch(e){console.warn('Cannot read progress',e)}
+const root=document.getElementById('levels');
+levels.forEach((level,i)=>{
+ const available=i<progress.unlocked;const stars=Number(progress.stars[String(i+1)])||0;const card=document.createElement('article');card.className='level '+(available?'available':'locked');card.style.setProperty('--accent',level[2]);
+ const top=document.createElement('div');top.className='top';
+ const num=document.createElement('span');num.className='number';num.textContent=String(i+1).padStart(2,'0');
+ const status=document.createElement('span');status.className='status';status.textContent=stars?'⭐'.repeat(stars):(available?'พร้อมเล่น':'🔒 ยังไม่ปลดล็อก');top.append(num,status);
+ const title=document.createElement('h2');title.textContent=level[0];const desc=document.createElement('p');desc.textContent=level[1]+' • '+levelTargets[i]+' เมตร • '+levelQuestions[i]+' คำถาม';
+ card.append(top,title,desc);
+ if(available){const link=document.createElement('a');link.className='play';link.href='neon-runner.html?level='+(i+1);link.textContent='▶ '+(stars?'เล่นอีกครั้ง':'เริ่มด่าน '+(i+1));card.append(link)}
+ else{const btn=document.createElement('button');btn.className='disabled';btn.type='button';btn.disabled=true;btn.textContent='🔒 LOCKED';card.append(btn)}
+ root.append(card)
+});
+})();
+</script>
+</body>
+</html>

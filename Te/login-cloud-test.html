@@ -189,9 +189,9 @@ input, button { font-size: max(16px, 1rem); }
     <button class="primary" id="submitBtn" type="submit">เข้าสู่ระบบ</button>
     <button class="secondary" id="googleBtn" type="button">เข้าสู่ระบบด้วย Google</button>
   </form>
-  <section id="signedIn" class="hidden"><h2>เข้าสู่ระบบสำเร็จ</h2><p id="accountEmail" class="account-email"></p><button class="secondary" id="logoutBtn" type="button">ออกจากระบบ</button></section>
+  <section id="signedIn" class="hidden"><h2>เข้าสู่ระบบสำเร็จ</h2><p id="accountEmail" class="account-email"></p><p id="cloudData" role="status"></p><button class="secondary" id="logoutBtn" type="button">ออกจากระบบ</button></section>
 <p class="message" id="message" role="status" aria-live="polite">กำลังเชื่อมต่อ Firebase...</p>
-<p class="note">Cloud Login V1.0 · หน้าทดสอบบัญชี<br>ยังไม่เชื่อมข้อมูลเกมเดิม</p>
+<p class="note">Cloud Login V1.1 · หน้าทดสอบบัญชี<br>ทดสอบ Cloud Player Data · ยังไม่ย้ายข้อมูลเกมเดิม</p>
 </main>
 
 <script type="module">
@@ -263,13 +263,32 @@ const controls = [...form.querySelectorAll('button,input'), $('loginTab'), $('re
 function busy(value){controls.forEach(el=>el.disabled=value);}
 busy(true);
 try {
- const {auth} = await import('./firebase-config.js');
+ const {auth, db} = await import('./firebase-config.js');
  const {createUserWithEmailAndPassword, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail, setPersistence, browserLocalPersistence, browserSessionPersistence, onAuthStateChanged, signOut} = await import('https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js');
  auth.languageCode = 'th';
  function errorMessage(e){return ({'auth/invalid-credential':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/email-already-in-use':'อีเมลนี้มีบัญชีแล้ว กรุณาเข้าสู่ระบบ','auth/invalid-email':'รูปแบบอีเมลไม่ถูกต้อง','auth/weak-password':'รหัสผ่านไม่ตรงตามข้อกำหนด','auth/popup-closed-by-user':'ปิดหน้าต่าง Google ก่อนเข้าสู่ระบบเสร็จ','auth/popup-blocked':'กรุณาอนุญาตหน้าต่างป๊อปอัป','auth/unauthorized-domain':'โดเมนนี้ยังไม่ได้รับอนุญาต','auth/network-request-failed':'เชื่อมต่อเครือข่ายไม่ได้','auth/too-many-requests':'ลองใหม่ภายหลัง','auth/account-exists-with-different-credential':'กรุณาเข้าสู่ระบบด้วยวิธีเดิมก่อน'})[e.code] || ('เกิดข้อผิดพลาด: '+(e.code||'unknown'));}
  async function run(fn){busy(true);setMessage('กำลังดำเนินการ...');try{await fn();}catch(e){setMessage(errorMessage(e));}finally{busy(false);}}
  const persistence=()=>setPersistence(auth,$('remember').checked?browserLocalPersistence:browserSessionPersistence);
- onAuthStateChanged(auth,user=>{form.classList.toggle('hidden',!!user);document.querySelector('.tabs').classList.toggle('hidden',!!user);$('signedIn').classList.toggle('hidden',!user);$('accountEmail').textContent=user?.email||'';password.value='';confirmPassword.value='';setMessage(user?'บัญชี Firebase พร้อมใช้งาน':'',!!user);busy(false);},e=>{setMessage(errorMessage(e));busy(false);});
+ const {doc, runTransaction, serverTimestamp} = await import('https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js');
+ let generation=0;
+ onAuthStateChanged(auth,async user=>{
+ const current=++generation;
+ form.classList.toggle('hidden',!!user);document.querySelector('.tabs').classList.toggle('hidden',!!user);$('signedIn').classList.toggle('hidden',!user);$('accountEmail').textContent=user?.email||'';password.value='';confirmPassword.value='';$('cloudData').textContent='';
+ setMessage(user?'กำลังโหลดข้อมูล Cloud...':'',!!user);busy(false);
+ if(!user)return;
+ try{
+ const ref=doc(db,'users',user.uid);
+ const data=await runTransaction(db,async tx=>{
+ const snap=await tx.get(ref);
+ if(snap.exists())return snap.data();
+ const initial={uid:user.uid,totalExp:0,level:1,coins:0,createdAt:serverTimestamp()};
+ tx.set(ref,initial);return initial;
+ });
+ if(current!==generation||auth.currentUser?.uid!==user.uid)return;
+ $('cloudData').textContent='Level: '+(data.level??'—')+' | Total EXP: '+(data.totalExp??'—')+' | Coins: '+(data.coins??'—');
+ setMessage('เชื่อมต่อ Cloud Player Data สำเร็จ',true);
+ }catch(e){if(current===generation){setMessage('โหลดข้อมูล Cloud ไม่สำเร็จ: '+(e.code||'unknown'));}}
+ },e=>{setMessage(errorMessage(e));busy(false);});
  form.addEventListener('submit',e=>{e.preventDefault();playClick();const email=username.value.trim(),pass=password.value;if(!email||!username.validity.valid){setMessage('กรุณากรอกอีเมลที่ถูกต้อง');return;}if(pass.length<6){setMessage('รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร');return;}if(mode==='register'&&pass!==confirmPassword.value){setMessage('รหัสผ่านทั้งสองช่องไม่ตรงกัน');return;}run(async()=>{await persistence();if(mode==='register')await createUserWithEmailAndPassword(auth,email,pass);else await signInWithEmailAndPassword(auth,email,pass);});});
  $('googleBtn').addEventListener('click',()=>{playClick();run(async()=>{await persistence();await signInWithPopup(auth,new GoogleAuthProvider());});});
  $('resetBtn').addEventListener('click',()=>{playClick();const email=username.value.trim();if(!email||!username.validity.valid){setMessage('กรอกอีเมลของบัญชีก่อน');return;}run(async()=>{try{await sendPasswordResetEmail(auth,email);}catch(e){if(e.code!=='auth/user-not-found')throw e;}setMessage('หากมีบัญชีที่ตรงกัน ระบบจะส่งลิงก์ตั้งรหัสผ่านใหม่ทางอีเมล',true);});});

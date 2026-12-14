@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070516">
+<title>CODEVO | Cloud Main Menu V1.6a</title>
+
+<style>
+:root {
+    --bg: #070516;
+    --panel: rgba(15, 13, 43, .9);
+    --cyan: #28e8ff;
+    --pink: #ff36d7;
+    --purple: #9b55ff;
+    --white: #f7f5ff;
+    --muted: #aaa8d0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--white);
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at 50% 35%, rgba(86,35,180,.25), transparent 48%),
+        radial-gradient(ellipse at 10% 90%, rgba(0,190,255,.12), transparent 35%),
+        radial-gradient(ellipse at 90% 10%, rgba(255,30,190,.12), transparent 35%),
+        var(--bg);
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .2;
+    background-image:
+        linear-gradient(rgba(76,111,255,.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(76,111,255,.15) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: radial-gradient(ellipse at center, black 15%, transparent 80%);
+}
+
+button {
+    font: inherit;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 4px;
+}
+
+/* ===== Background Effects ===== */
+
+.orbit {
+    position: fixed;
+    width: min(75vw, 700px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(71,203,255,.13);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: pulse 5s ease-in-out infinite;
+    box-shadow:
+        0 0 50px rgba(32,133,255,.09),
+        inset 0 0 50px rgba(173,38,255,.08);
+}
+
+/* ===== Header ===== */
+
+.header {
+    position: relative;
+    z-index: 2;
+    width: min(1200px, 94%);
+    margin: auto;
+    padding: 22px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 950;
+    letter-spacing: .18em;
+    color: white;
+    text-shadow: 0 0 15px var(--cyan);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icon-btn {
+    border: 1px solid rgba(112,128,255,.3);
+    background: rgba(13,12,39,.8);
+    color: var(--white);
+    border-radius: 12px;
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.icon-btn:hover {
+    border-color: var(--cyan);
+    box-shadow: 0 0 15px rgba(40,232,255,.25);
+    transform: translateY(-2px);
+}
+
+/* ===== Main Layout ===== */
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: min(1100px, 92%);
+    margin: 30px auto 60px;
+}
+
+.welcome {
+    text-align: center;
+    margin-bottom: 35px;
+    animation: enter .7s ease both;
+}
+
+.welcome h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 950;
+    letter-spacing: .04em;
+    text-shadow: 0 0 20px rgba(40,232,255,.35);
+}
+
+.welcome h1 span {
+    background: linear-gradient(90deg, var(--cyan), #b18aff, var(--pink));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.welcome p {
+    color: var(--muted);
+    letter-spacing: .15em;
+    font-size: .85rem;
+}
+
+/* ===== Player Card ===== */
+
+.player-card {
+    width: min(680px, 100%);
+    margin: 0 auto 35px;
+    padding: 25px;
+    border: 1px solid rgba(112,128,255,.32);
+    border-radius: 22px;
+    background: linear-gradient(145deg, rgba(19,17,57,.94), rgba(8,9,30,.94));
+    box-shadow:
+        0 0 30px rgba(65,79,255,.13),
+        0 0 55px rgba(255,45,205,.06);
+    animation: enter .8s ease both;
+}
+
+.player-top {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-bottom: 24px;
+}
+
+.avatar {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    font-size: 1.8rem;
+    background: linear-gradient(135deg, #643cff, #1ecce9);
+    box-shadow: 0 0 20px rgba(40,232,255,.25);
+}
+
+.player-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.player-info small {
+    color: var(--muted);
+}
+
+.player-info h2 {
+    margin: 4px 0;
+    font-size: 1.3rem;
+    overflow-wrap: anywhere;
+}
+
+.level-badge {
+    color: var(--cyan);
+    font-size: .8rem;
+    font-weight: 800;
+}
+
+.exp-section {
+    margin-bottom: 23px;
+}
+
+.exp-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: var(--muted);
+    font-size: .82rem;
+}
+
+.exp-heading strong {
+    color: var(--cyan);
+}
+
+.exp-track {
+    height: 11px;
+    border-radius: 20px;
+    background: rgba(3,5,23,.9);
+    border: 1px solid rgba(112,128,255,.25);
+    overflow: hidden;
+}
+
+.exp-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--cyan), #9d7aff, var(--pink));
+    box-shadow: 0 0 12px var(--cyan);
+    transition: width .8s ease;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.stat-box {
+    padding: 14px;
+    border-radius: 13px;
+    background: rgba(4,7,27,.7);
+    border: 1px solid rgba(112,128,255,.2);
+}
+
+.stat-box small {
+    color: var(--muted);
+}
+
+.stat-box strong {
+    display: block;
+    margin-top: 5px;
+    font-size: 1.35rem;
+}
+
+.coins {
+    color: #ffe27a;
+}
+
+.exp-value {
+    color: var(--cyan);
+}
+
+/* ===== Menu Buttons ===== */
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    width: min(680px, 100%);
+    margin: auto;
+}
+
+.menu-btn {
+    min-height: 125px;
+    padding: 20px;
+    border-radius: 18px;
+    border: 1px solid rgba(112,128,255,.3);
+    background: linear-gradient(145deg, rgba(19,17,57,.95), rgba(8,9,30,.95));
+    color: white;
+    cursor: pointer;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+    transition: .25s;
+}
+
+.menu-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: linear-gradient(120deg, rgba(40,232,255,.12), rgba(255,54,215,.1));
+    transition: .25s;
+}
+
+.menu-btn:hover {
+    transform: translateY(-5px);
+    border-color: var(--cyan);
+    box-shadow: 0 0 22px rgba(40,232,255,.17);
+}
+
+.menu-btn:hover::before {
+    opacity: 1;
+}
+
+.menu-btn > * {
+    position: relative;
+}
+
+.menu-icon {
+    display: block;
+    font-size: 1.8rem;
+    margin-bottom: 9px;
+}
+
+.menu-btn strong {
+    display: block;
+    font-size: 1.05rem;
+}
+
+.menu-btn small {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+}
+
+.start-btn {
+    grid-column: 1 / -1;
+    min-height: 85px;
+    text-align: center;
+    border-color: rgba(40,232,255,.55);
+    background: linear-gradient(100deg, rgba(44,69,166,.8), rgba(91,37,144,.8));
+    box-shadow: 0 0 20px rgba(40,232,255,.1);
+}
+
+.start-btn strong {
+    font-size: 1.3rem;
+    letter-spacing: .08em;
+}
+
+/* ===== Footer ===== */
+
+.footer {
+    text-align: center;
+    color: #77769f;
+    font-size: .72rem;
+    letter-spacing: .12em;
+    margin-top: 40px;
+}
+
+/* ===== Modal ===== */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: none;
+    place-items: center;
+    padding: 20px;
+    background: rgba(2,3,16,.78);
+    backdrop-filter: blur(9px);
+}
+
+.modal.show {
+    display: grid;
+    animation: fade .2s ease;
+}
+
+.modal-card {
+    width: min(430px, 100%);
+    padding: 25px;
+    border-radius: 20px;
+    border: 1px solid rgba(40,232,255,.4);
+    background: linear-gradient(145deg, #17133e, #08091e);
+    box-shadow: 0 0 35px rgba(40,232,255,.13);
+}
+
+.modal-card h2 {
+    margin-top: 0;
+    text-shadow: 0 0 12px rgba(40,232,255,.3);
+}
+
+.modal-card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.modal-close {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    border: 1px solid rgba(40,232,255,.4);
+    border-radius: 10px;
+    background: rgba(40,232,255,.1);
+    color: white;
+    cursor: pointer;
+}
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(112,128,255,.18);
+    color: #e5e2ff;
+}
+
+.setting-row input {
+    accent-color: var(--cyan);
+    width: 18px;
+    height: 18px;
+}
+
+/* ===== Animations ===== */
+
+@keyframes pulse {
+    0%,100% { opacity: .35; scale: .96; }
+    50% { opacity: .8; scale: 1.04; }
+}
+
+@keyframes enter {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media(max-width:520px) {
+    .header { padding-top: 18px; }
+    .logo { font-size: 1.35rem; }
+    .icon-btn { padding: 9px 10px; font-size: .8rem; }
+    .container { margin-top: 25px; }
+    .player-card { padding: 19px; }
+    .menu-grid { gap: 11px; }
+    .menu-btn { padding: 15px; min-height: 115px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="orbit" aria-hidden="true"></div>
+
+<header class="header">
+    <div class="logo">CODEVO</div>
+
+    <div class="header-actions">
+        <button class="icon-btn" id="soundToggle" type="button" disabled>
+            🔊 เสียงเปิด
+        </button>
+
+        <button class="icon-btn" id="logoutBtn" type="button" disabled>
+            ↪ ออกจากระบบ
+        </button>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>WELCOME TO <span>CODEVO</span></h1>
+        <p>LEARN • PLAY • GROW</p>
+    </section>
+
+    <!-- PLAYER INFORMATION -->
+
+    <p id="cloudStatus" role="status" style="text-align:center;color:var(--cyan)">กำลังโหลด Cloud...</p>
+    <section class="player-card" hidden>
+
+        <div class="player-top">
+            <div class="avatar">👤</div>
+
+            <div class="player-info">
+                <small>WELCOME BACK, PLAYER</small>
+                <h2 id="playerName">Player</h2>
+                <span class="level-badge" id="playerLevel">LEVEL 1</span>
+            </div>
+        </div>
+
+        <div class="exp-section">
+            <div class="exp-heading">
+                <span>EXPERIENCE POINTS</span>
+                <strong id="expText">0 / 100 EXP</strong>
+            </div>
+
+            <div class="exp-track">
+                <div class="exp-fill" id="expFill"></div>
+            </div>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat-box">
+                <small>⚡ TOTAL EXP</small>
+                <strong class="exp-value" id="totalExp">0</strong>
+            </div>
+
+            <div class="stat-box">
+                <small>🪙 COINS</small>
+                <strong class="coins" id="totalCoins">0</strong>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MAIN MENU -->
+
+    <section class="menu-grid">
+
+        <button class="menu-btn start-btn" id="startBtn" type="button" disabled>
+            <strong>🚀 START GAME</strong>
+            <small>รอเชื่อมระบบรางวัล Cloud</small>
+        </button>
+
+        <button class="menu-btn" id="profileBtn" type="button" disabled>
+            <span class="menu-icon">👤</span>
+            <strong>PROFILE</strong>
+            <small>ข้อมูลและความคืบหน้าของผู้เล่น</small>
+        </button>
+
+        <button class="menu-btn" id="settingsBtn" type="button" disabled>
+            <span class="menu-icon">⚙️</span>
+            <strong>SETTINGS</strong>
+            <small>ตั้งค่าเสียงและการแสดงผล</small>
+        </button>
+
+    </section>
+
+    <footer class="footer">
+        CODEVO PROGRAMMING VOCABULARY GAME
+        <br>
+        CLOUD MAIN MENU V1.4 · TEST
+    </footer>
+
+</main>
+
+<!-- PROFILE MODAL -->
+
+<div class="modal" id="profileModal">
+    <div class="modal-card">
+        <h2>👤 PLAYER PROFILE</h2>
+
+        <p>Username: <strong id="profileName">-</strong></p>
+        <p>Level: <strong id="profileLevel">1</strong></p>
+        <p>Total EXP: <strong id="profileExp">0</strong></p>
+        <p>Coins: <strong id="profileCoins">0</strong></p>
+
+        <button class="modal-close" type="button" data-close="profileModal">
+            ปิดหน้าต่าง
+        </button>
+    </div>
+</div>
+
+<!-- SETTINGS MODAL -->
+
+<div class="modal" id="settingsModal">
+    <div class="modal-card">
+        <h2>⚙️ SETTINGS</h2>
+
+        <div class="setting-row">
+            <span>เสียงประกอบ (Sound Effects)</span>
+            <input type="checkbox" id="soundSetting">
+        </div>
+
+        <p>สามารถเปิดหรือปิดเสียงประกอบภายในเกมได้</p>
+
+        <button class="modal-close" type="button" data-close="settingsModal">
+            ปิดหน้าต่าง
+        </button>
+    </div>
+</div>
+
+<script type="module">
+
+/* CODEVO V2.5 — shared cosmetic display, read-only. */
+function codevoApplySharedFrame(element, accountKey) {
+    if (!element || !accountKey) return;
+    let progress = {};
+    try {
+        const raw = JSON.parse(localStorage.getItem('codevo_breaker_levels_' + accountKey) || '{}');
+        if (raw && typeof raw === 'object' && !Array.isArray(raw)) progress = raw;
+    } catch (_) { return; }
+    const medals = progress.missionMedals && typeof progress.missionMedals === 'object' ? progress.missionMedals : {};
+    const count = Object.values(medals).reduce((total, group) => {
+        if (!group || typeof group !== 'object') return total;
+        return total + Object.values(group).filter(Boolean).length;
+    }, 0);
+    const allowed = {none:0, cyan:3, purple:9, gold:18};
+    let chosen = typeof progress.equippedFrame === 'string' ? progress.equippedFrame : 'auto';
+    if (chosen === 'auto' || !Object.prototype.hasOwnProperty.call(allowed, chosen) || count < allowed[chosen]) {
+        chosen = count >= 18 ? 'gold' : count >= 9 ? 'purple' : count >= 3 ? 'cyan' : 'none';
+    }
+    const colors = {cyan:'#28e8ff', purple:'#b37cff', gold:'#ffd76c'};
+    const color = colors[chosen];
+    if (!color) return;
+    element.style.display = 'inline-block';
+    element.style.maxWidth = '100%';
+    element.style.overflowWrap = 'anywhere';
+    element.style.border = '2px solid ' + color;
+    element.style.borderRadius = '12px';
+    element.style.padding = '5px 12px';
+    element.style.boxShadow = '0 0 15px ' + color + '55';
+}
+
+(async () => {
+    "use strict";
+
+    const $ = id => document.getElementById(id);
+
+    const status = $("cloudStatus");
+    let auth, db, signOut, activeUid;
+    try {
+        ({auth, db} = await import('./firebase-config.js'));
+        const authApi = await import('https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js');
+        signOut = authApi.signOut;
+        const {doc, getDocFromServer} = await import('https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js');
+        await auth.authStateReady();
+        const user = auth.currentUser;
+        if (!user) { location.replace('login-cloud-v1-6a.html'); return; }
+        activeUid = user.uid;
+        authApi.onAuthStateChanged(auth, current => {
+            if (current?.uid !== activeUid) {
+                document.querySelector('.player-card').hidden = true;
+                location.replace('login-cloud-v1-6a.html');
+            }
+        });
+        const snap = await getDocFromServer(doc(db, 'users', activeUid));
+        if (!snap.exists()) throw new Error('missing-player');
+        const data = snap.data();
+        if (data.uid !== activeUid || auth.currentUser?.uid !== activeUid ||
+            ![data.totalExp, data.coins].every(n => Number.isSafeInteger(n) && n >= 0)) throw new Error('invalid-player');
+        var player = {username: user.displayName || user.email || 'Player', exp: data.totalExp,
+            level: Math.floor(data.totalExp / 100) + 1, coins: data.coins};
+        status.textContent = 'เชื่อมต่อ Cloud สำเร็จ · โหมดทดสอบอ่านข้อมูล';
+        $("logoutBtn").disabled = false;
+    } catch (e) {
+        status.textContent = 'โหลด Cloud ไม่สำเร็จ: ' + (e.code || e.message) + ' · กรุณารีเฟรช';
+        console.error(e);
+        return;
+    }
+
+    // ===== DISPLAY PLAYER DATA =====
+
+    document.querySelector(".player-card").hidden = false;
+    $("playerName").textContent = player.username;
+    // Local cosmetic data is not linked to a verified Cloud UID yet.
+    $("playerLevel").textContent = "LEVEL " + player.level;
+    $("totalExp").textContent = player.exp.toLocaleString();
+    $("totalCoins").textContent = player.coins.toLocaleString();
+
+    // แถบ EXP ใช้เกณฑ์เริ่มต้น 100 EXP ต่อระดับ
+    // สามารถปรับเกณฑ์นี้ให้ตรงกับระบบ Level ของเกมภายหลังได้
+    const EXP_PER_LEVEL = 100;
+    const currentExp = player.exp % EXP_PER_LEVEL;
+    const expPercent = (currentExp / EXP_PER_LEVEL) * 100;
+
+    $("expText").textContent =
+        currentExp + " / " + EXP_PER_LEVEL + " EXP";
+
+    $("expFill").style.width = expPercent + "%";
+
+ // ===== PROFILE =====
+
+$("profileBtn").addEventListener("click", () => {
+    playClick();
+    $("profileName").textContent = player.username;
+    $("profileLevel").textContent = player.level;
+    $("profileExp").textContent = player.exp;
+    $("profileCoins").textContent = player.coins;
+    openModal("profileModal");
+});
+
+    // ===== SETTINGS =====
+
+    let soundEnabled =
+        localStorage.getItem("codevo_sound_enabled") !== "false";
+
+    function updateSoundUI() {
+        $("soundToggle").textContent =
+            soundEnabled ? "🔊 เสียงเปิด" : "🔇 เสียงปิด";
+
+        $("soundSetting").checked = soundEnabled;
+
+        localStorage.setItem(
+            "codevo_sound_enabled",
+            String(soundEnabled)
+        );
+    }
+
+    function changeSound(value) {
+        soundEnabled = value;
+        updateSoundUI();
+
+        if (soundEnabled) playClick();
+    }
+
+    updateSoundUI();
+    $("soundToggle").disabled = false;
+
+    $("soundToggle").addEventListener("click", () => {
+        changeSound(!soundEnabled);
+    });
+
+    $("settingsBtn").addEventListener("click", () => {
+        playClick();
+        openModal("settingsModal");
+    });
+
+    $("soundSetting").addEventListener("change", event => {
+        changeSound(event.target.checked);
+    });
+
+    // ===== SOUND EFFECT =====
+
+    function playClick() {
+        if (!soundEnabled) return;
+
+        try {
+            const AudioContext =
+                window.AudioContext || window.webkitAudioContext;
+
+            if (!AudioContext) return;
+
+            const ctx = new AudioContext();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(620, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(
+                880,
+                ctx.currentTime + 0.07
+            );
+
+            gain.gain.setValueAtTime(0.045, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(
+                0.001,
+                ctx.currentTime + 0.11
+            );
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start();
+            osc.stop(ctx.currentTime + 0.12);
+            osc.onended = () => ctx.close();
+
+        } catch (_) {}
+    }
+
+    // ===== MODAL CONTROL =====
+
+    function openModal(id) {
+        $(id).classList.add("show");
+    }
+
+    function closeModal(id) {
+        $(id).classList.remove("show");
+    }
+
+    document.querySelectorAll("[data-close]").forEach(button => {
+        button.addEventListener("click", () => {
+            playClick();
+            closeModal(button.dataset.close);
+        });
+    });
+
+    document.querySelectorAll(".modal").forEach(modal => {
+        modal.addEventListener("click", event => {
+            if (event.target === modal) {
+                closeModal(modal.id);
+            }
+        });
+    });
+
+    // ===== START GAME =====
+
+    $("startBtn").addEventListener("click", () => {
+        playClick();
+
+        // ไปหน้าเลือกเกมก่อน แล้วค่อยเลือกโหมดที่ต้องการเล่น
+        location.href = "game-select-cloud-v1-6a.html";
+    });
+    $("startBtn").disabled = false;
+
+    // ===== LOGOUT =====
+
+    $("logoutBtn").addEventListener("click", async () => {
+        playClick();
+        if (!confirm("ต้องการออกจากระบบ CODEVO หรือไม่?")) return;
+        $("logoutBtn").disabled = true;
+        try { await signOut(auth); location.replace('login-cloud-v1-6a.html'); }
+        catch(e) { status.textContent = 'ออกจากระบบไม่สำเร็จ กรุณาลองใหม่'; $("logoutBtn").disabled = false; }
+    });
+
+    // ===== BUTTON SOUND =====
+
+    document.querySelectorAll(".menu-btn, .icon-btn").forEach(button => {
+        button.addEventListener("pointerdown", () => {
+            // เสียงหลักจะทำงานผ่าน event ของแต่ละปุ่ม
+        });
+    });
+
+})();
+</script>
+
+</body>
+</html>
